@@ -1,0 +1,2 @@
+Job title: Python Developer Intern
+We are hiring a fresher who can build responsive web applications using Python, Django, HTML, CSS, JavaScript, PostgreSQL, REST API and Git. Basic Docker knowledge is desirable. Responsibilities include building CRUD features, testing, debugging, database modeling and collaborating with the development team.

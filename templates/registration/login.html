@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Log in — HireSmart AI{% endblock %}
+{% block content %}
+<section class="auth panel">
+  <h1>Welcome back</h1><p class="muted">Log in to access your resume analyses.</p>
+  <form method="post">{% csrf_token %}
+    {{ form.as_p }}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <button class="button full" type="submit">Log in</button>
+  </form>
+  <p class="center">New to HireSmart? <a href="{% url 'signup' %}">Create an account</a></p>
+</section>
+{% endblock %}

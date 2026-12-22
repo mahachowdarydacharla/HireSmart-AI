@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}New analysis — HireSmart AI{% endblock %}
+{% block content %}
+<div class="page-heading"><a class="back" href="{% url 'dashboard' %}">← Dashboard</a><h1>Analyze your resume</h1><p class="muted">Compare your resume with the requirements of a specific role.</p></div>
+<div class="two uneven">
+  <section class="panel">
+    <form enctype="multipart/form-data" method="post">
+      {% csrf_token %}{{ form.non_field_errors }}
+      <div class="field"><label for="{{ form.job_title.id_for_label }}">Job title</label>{{ form.job_title }}{{ form.job_title.errors }}</div>
+      <div class="field"><label for="{{ form.resume.id_for_label }}">Resume file</label><div class="upload">{{ form.resume }}<small>PDF or DOCX, maximum 5 MB. Text-based documents only.</small></div>{{ form.resume.errors }}</div>
+      <div class="field"><label for="{{ form.job_description.id_for_label }}">Job description</label>{{ form.job_description }}{{ form.job_description.errors }}<small>Paste the responsibilities and required skills from the job posting.</small></div>
+      <button type="submit" class="button full">Analyze resume →</button>
+    </form>
+  </section>
+  <aside>
+    <div class="panel">
+      <h3>How we calculate your score</h3>
+      <p class="muted">Recognized skills and TF-IDF text similarity provide a transparent, educational estimate.</p>
+      <div class="metric"><span>Skill coverage</span><strong>70%</strong></div><div class="bar"><span style="width:70%"></span></div>
+      <div class="metric"><span>Text similarity</span><strong>30%</strong></div><div class="bar"><span style="width:30%"></span></div>
+      <p class="smalltext muted">If no known job skills are found, the score uses text similarity only.</p>
+    </div>
+    <div class="panel section"><h3>Privacy</h3><p class="muted">Your original file and full job description are processed in memory, not retained in the database. Derived results are saved privately and can be deleted from history.</p></div>
+  </aside>
+</div>
+{% endblock %}

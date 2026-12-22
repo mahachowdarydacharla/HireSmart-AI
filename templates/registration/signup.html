@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Create account — HireSmart AI{% endblock %}
+{% block content %}
+<section class="auth panel">
+  <h1>Create your account</h1><p class="muted">Start analyzing your resumes for free.</p>
+  <form method="post">{% csrf_token %}{{ form.as_p }}<button class="button full" type="submit">Create account</button></form>
+  <p class="center">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}HireSmart AI — Find your resume fit{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">YOUR NEXT CAREER MOVE</div>
+    <h1>Make your resume<br>work <span>smarter.</span></h1>
+    <p class="intro">See how your resume aligns with a job description, identify missing skills, and take the next step with confidence.</p>
+    <div class="actions">
+      <a class="button" href="{% if user.is_authenticated %}{% url 'analyze' %}{% else %}{% url 'signup' %}{% endif %}">Analyze my resume <span aria-hidden="true">↗</span></a>
+      {% if not user.is_authenticated %}<a class="button secondary" href="{% url 'login' %}">Log in</a>{% endif %}
+    </div>
+    <p class="muted smalltext">PDF or DOCX · No paid AI API · Private analysis history</p>
+  </div>
+  <div class="preview panel">
+    <div class="spread"><div><div class="eyebrow">EXAMPLE REPORT</div><h3>Python Developer</h3></div><span class="tag">Sample</span></div>
+    <div class="score-summary">
+      <div class="ring" style="--score:82"><div><strong>82<span>%</span></strong><small>Match score</small></div></div>
+      <div><h3>Resume fit</h3><p class="muted">Review skill matches and opportunities to improve.</p></div>
+    </div>
+    <hr>
+    <div class="spread"><h4>Matched skills</h4><span class="muted">5 detected</span></div>
+    <div class="chips"><span class="chip good">Python</span><span class="chip good">Django</span><span class="chip good">SQL</span><span class="chip good">Git</span><span class="chip good">HTML</span></div>
+    <h4>Skills to explore</h4><div class="chips"><span class="chip warn">Docker</span><span class="chip warn">REST API</span></div>
+  </div>
+</section>
+<section class="how">
+  <h2>Three steps to a stronger application</h2>
+  <div class="three">
+    <article class="panel feature"><span class="feature-icon">↑</span><h3>Upload your resume</h3><p>Choose a text-based PDF or Word document.</p></article>
+    <article class="panel feature"><span class="feature-icon">≡</span><h3>Paste a job description</h3><p>Compare your existing skills with a real role.</p></article>
+    <article class="panel feature"><span class="feature-icon">↗</span><h3>See your results</h3><p>Discover gaps, role ideas and downloadable feedback.</p></article>
+  </div>
+</section>
+{% endblock %}

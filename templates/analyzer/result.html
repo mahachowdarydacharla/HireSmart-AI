@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}{{ item.job_title }} analysis — HireSmart AI{% endblock %}
+{% block content %}
+<div class="page-heading spread wrap"><div><a class="back" href="{% url 'history' %}">← Analysis history</a><h1>{{ item.job_title }}</h1><p class="muted">Analyzed {{ item.created_at|date:"d M Y, h:i A" }}</p></div><a class="button secondary" href="{% url 'report' item.pk %}">↓ Download PDF</a></div>
+<div class="two uneven">
+  <section class="panel scorepanel">
+    <div class="score-summary"><div class="ring" style="--score:{{ item.score }}"><div><strong>{{ item.score }}<span>%</span></strong><small>Match score</small></div></div><div><h2>Your resume fit</h2><p class="muted">An estimate of alignment with the provided job description.</p></div></div>
+    <hr>
+    <div class="metric"><span>Recognized skill coverage</span><strong>{% if item.coverage is not None %}{{ item.coverage }}%{% else %}Not available{% endif %}</strong></div>
+    {% if item.coverage is not None %}<div class="bar"><span style="width:{{ item.coverage }}%"></span></div>{% endif %}
+    <div class="metric"><span>TF-IDF text similarity</span><strong>{{ item.similarity }}%</strong></div><div class="bar"><span style="width:{{ item.similarity }}%"></span></div>
+    <p class="smalltext muted">Not an employer ATS score or prediction of selection.</p>
+  </section>
+  <section class="panel"><h2>Skills overview</h2><h4>Matched skills ({{ item.matched|length }})</h4><div class="chips">{% for skill in item.matched %}<span class="chip good">{{ skill }}</span>{% empty %}<span class="muted">No recognized matches.</span>{% endfor %}</div>
+    <h4>Missing skills ({{ item.missing|length }})</h4><div class="chips">{% for skill in item.missing %}<span class="chip warn">{{ skill }}</span>{% empty %}<span class="muted">No recognized gaps. Review other requirements manually.</span>{% endfor %}</div>
+    <h4>All detected resume skills</h4><div class="chips">{% for skill in item.resume_skills %}<span class="chip">{{ skill }}</span>{% empty %}<span class="muted">None detected.</span>{% endfor %}</div>
+  </section>
+</div>
+<div class="two section">
+  <section class="panel"><h2>Suggestions</h2><ul class="suggestions">{% for suggestion in item.suggestions %}<li>{{ suggestion }}</li>{% endfor %}</ul></section>
+  <section class="panel"><h2>Roles to explore</h2><p class="muted smalltext">Overlap with predefined skill profiles, not a qualification assessment.</p>{% for role in item.roles %}<div class="metric"><span>{{ role.name }}</span><strong>{{ role.score }}%</strong></div><div class="bar"><span style="width:{{ role.score }}%"></span></div>{% empty %}<p class="muted">No role suggestions. Add a resume with more specific skills.</p>{% endfor %}</section>
+</div>
+<div class="actions section"><a class="button" href="{% url 'analyze' %}">Analyze another resume</a><a class="button secondary" href="{% url 'history' %}">View history</a></div>
+{% endblock %}

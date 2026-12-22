@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}History — HireSmart AI{% endblock %}
+{% block content %}
+<div class="page-heading spread wrap"><div><h1>Analysis history</h1><p class="muted">Revisit and manage your saved resume reports.</p></div><a class="button" href="{% url 'analyze' %}">+ New analysis</a></div>
+<section class="panel">
+{% for item in page %}
+  <div class="analysis-row wrap"><a class="row-main" href="{% url 'result' item.pk %}"><strong>{{ item.job_title }}</strong><small>{{ item.created_at|date:"d M Y, h:i A" }}</small></a><span class="tag">{{ item.score }}%</span><a href="{% url 'report' item.pk %}">PDF ↓</a><form method="post" action="{% url 'delete' item.pk %}" onsubmit="return confirm('Delete this analysis permanently?')">{% csrf_token %}<button class="danger" type="submit">Delete</button></form></div>
+{% empty %}
+  <div class="empty"><h3>No saved analyses yet</h3><p>Your results will appear here.</p><a class="button" href="{% url 'analyze' %}">Start analysis</a></div>
+{% endfor %}
+{% if page.has_other_pages %}<div class="pagination">{% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">← Previous</a>{% endif %}<span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a href="?page={{ page.next_page_number }}">Next →</a>{% endif %}</div>{% endif %}
+</section>
+{% endblock %}

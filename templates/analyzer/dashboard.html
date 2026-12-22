@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard — HireSmart AI{% endblock %}
+{% block content %}
+<div class="page-heading spread wrap"><div><p class="eyebrow">YOUR WORKSPACE</p><h1>Welcome, {{ user.username }}</h1><p class="muted">Track your applications and improve your resume.</p></div><a class="button" href="{% url 'analyze' %}">+ New analysis</a></div>
+<div class="three stats">
+  <div class="panel"><p class="muted">Resume analyses</p><strong>{{ count }}</strong></div>
+  <div class="panel"><p class="muted">Average match</p><strong>{% if count %}{{ stats.average|floatformat:0 }}%{% else %}—{% endif %}</strong></div>
+  <div class="panel"><p class="muted">Best match</p><strong>{% if count %}{{ stats.best }}%{% else %}—{% endif %}</strong></div>
+</div>
+<section class="panel section">
+  <div class="spread"><h2>Recent analyses</h2><a href="{% url 'history' %}">View history →</a></div>
+  {% if recent %}<div class="analysis-list">{% for item in recent %}<a class="analysis-row" href="{% url 'result' item.pk %}"><div><strong>{{ item.job_title }}</strong><small>{{ item.created_at|date:"d M Y, h:i A" }}</small></div><span class="tag">{{ item.score }}% match</span><span>→</span></a>{% endfor %}</div>
+  {% else %}<div class="empty"><h3>Your first analysis starts here</h3><p>Upload your resume and compare it with a job you want to apply for.</p><a class="button" href="{% url 'analyze' %}">Analyze a resume</a></div>{% endif %}
+</section>
+{% endblock %}
